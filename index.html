@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Advanced English Exam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --deep-blue: #0a192f;
+            --academic-blue: #172a45;
+            --pure-white: #ffffff;
+            --off-white: #e6f1ff;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--deep-blue);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 102, 255, 0.1), transparent 25%);
+            background-attachment: fixed;
+            color: var(--deep-blue);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Futuristic Background Grid */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1), inset 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .header-glow {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .sticky-timer {
+            position: sticky;
+            top: 20px;
+            z-index: 50;
+            box-shadow: 0 0 15px var(--neon-blue);
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        .timer-warning {
+            animation: pulse-danger 1s infinite alternate;
+            box-shadow: 0 0 15px #ff003c;
+            border-color: #ff003c;
+            color: #ff003c;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
+            100% { box-shadow: 0 0 20px rgba(0, 243, 255, 0.6); }
+        }
+
+        @keyframes pulse-danger {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 60, 0.2); }
+            100% { box-shadow: 0 0 20px rgba(255, 0, 60, 0.8); }
+        }
+
+        .radio-custom:checked + div {
+            background-color: var(--off-white);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+        }
+
+        .option-hover:hover {
+            background-color: rgba(0, 243, 255, 0.05);
+            border-color: rgba(0, 243, 255, 0.5);
+        }
+
+        /* Grading states */
+        .correct-answer {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3) !important;
+        }
+        
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.3) !important;
+        }
+
+        .missed-correct {
+            border: 2px dashed #10b981 !important;
+            background-color: rgba(209, 250, 229, 0.5) !important;
+        }
+
+        #result-modal {
+            display: none;
+        }
+        
+        #result-modal.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-20">
+
+    <div class="bg-grid"></div>
+
+    <div class="max-w-4xl mx-auto pt-10 px-4 sm:px-6 relative">
+        
+        <!-- Timer -->
+        <div id="timer-container" class="sticky-timer bg-white text-blue-900 border-2 border-cyan-400 rounded-full py-2 px-6 ml-auto w-max font-bold text-xl tracking-widest flex items-center gap-3 transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="time-display">45:00</span>
+        </div>
+
+        <!-- Header -->
+        <header class="glass-panel rounded-2xl p-8 mb-8 mt-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-800 header-glow tracking-wide">
+                C1 Advanced English
+            </h1>
+            <h2 class="text-2xl text-cyan-700 font-semibold mb-6 italic">Mastering Advanced Passive Structures</h2>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-lg font-medium border-t border-b border-cyan-200 py-4 mb-4 bg-cyan-50/50">
+                <div class="flex items-center gap-2">
+                    <span class="text-cyan-600">⏳</span> Duration: 45 Minutes
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-cyan-600">🎯</span> Total Marks: 45
+                </div>
+            </div>
+            <p class="text-left text-lg text-slate-700 mt-4 font-medium leading-relaxed">
+                <strong>Instructions:</strong> Read each question carefully and select the best answer (A, B, C, or D) based on the principles of advanced syntax, pragmatics, and register discussed in the lesson.
+            </p>
+        </header>
+
+        <!-- Exam Content Container -->
+        <form id="exam-form" class="space-y-8">
+            <div id="sections-container"></div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-12 mb-8">
+                <button type="button" onclick="confirmSubmission()" id="submit-btn" class="glass-panel text-2xl font-bold text-cyan-800 px-12 py-4 rounded-xl hover:bg-cyan-50 transition-all duration-300 shadow-[0_0_20px_rgba(0,243,255,0.4)] hover:shadow-[0_0_30px_rgba(0,243,255,0.8)] border-2 border-cyan-400">
+                    Submit Examination
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <!-- Results Modal -->
+    <div id="result-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[100] items-center justify-center p-4">
+        <div class="glass-panel p-10 rounded-2xl max-w-lg w-full text-center border-t-4 border-t-cyan-400 shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content">
+            <h2 class="text-4xl font-bold text-slate-800 mb-2">Examination Complete</h2>
+            <p class="text-xl text-slate-600 mb-8 italic">Here is your performance evaluation</p>
+            
+            <div class="text-7xl font-bold text-cyan-600 mb-2 header-glow" id="score-display">
+                0/45
+            </div>
+            <p class="text-lg font-semibold text-slate-700 mb-8" id="percentage-display">Score: 0%</p>
+            
+            <div id="feedback-message" class="text-lg text-slate-700 mb-8 p-4 rounded-lg bg-cyan-50 border border-cyan-200">
+                <!-- Dynamic Feedback -->
+            </div>
+
+            <button onclick="closeModalAndReview()" class="bg-cyan-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-cyan-500 transition-colors shadow-lg hover:shadow-cyan-400/50 w-full text-lg">
+                Review Answers
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Exam Data
+        const examData = [
+            {
+                title: "Part 1: The Pragmatic Engine & Information Flow",
+                focus: "Understanding *why* we use passives (End-Weight, End-Focus, and Shifting Focus).",
+                questions: [
+                    { q: "According to the lesson, what is the primary pragmatic function of the passive voice in advanced writing?", opts: ["To make sentences shorter and simpler.", "To shift the focus away from the subject (agent) and onto the phenomenon or result.", "To avoid using complex verb tenses.", "To ensure the agent is always clearly identified."], ans: 1 },
+                    { q: "Which concept explains why complex information is often moved to the end of a sentence?", opts: ["The Causative Framework.", "The Reporting Protocol.", "End-Weight.", "Subject-to-Infinitive."], ans: 2 },
+                    { q: "In the sentence 'The results were analyzed by the team,' if the writer wants to emphasize the *results* rather than the team, which principle is being applied?", opts: ["End-Focus.", "Causative Structure.", "Modal Passive.", "Participle Clause."], ans: 0 },
+                    { q: "Why might a writer choose 'The window was broken' over 'Someone broke the window'?", opts: ["To emphasize the agent ('Someone').", "To create a more casual tone.", "To establish objective distance or because the agent is unknown/irrelevant.", "To use a stronger verb."], ans: 2 },
+                    { q: "Which of the following best describes 'End-Focus'?", opts: ["Placing the most important or new information at the end of the clause.", "Placing the subject at the end of the sentence.", "Focusing on the grammatical end of the sentence only.", "Using the passive voice exclusively at the end of a paragraph."], ans: 0 },
+                    { q: "In a formal register, omitting the agent (e.g., 'by the researcher') primarily serves to:", opts: ["Hide mistakes made by the researcher.", "Prioritize the phenomenon or result over the individual.", "Make the sentence grammatically incorrect.", "Confuse the reader."], ans: 1 },
+                    { q: "'The heavy machinery was transported to the site by a specialized logistics company.' Why is this structure potentially awkward despite being grammatically correct?", opts: ["It violates the principle of End-Weight by placing a long phrase at the end.", "It is actually a good example of End-Weight, but the passive is unnecessary.", "It shifts focus to the machinery, which is the known topic.", "It uses a causative structure incorrectly."], ans: 0 },
+                    { q: "Which sentence demonstrates the best 'Information Flow' for a paragraph starting with 'The experiment'?", opts: ["'The experiment was conducted by us, and the data was collected.'", "'We conducted the experiment, and we collected the data.'", "'The experiment was conducted, and the data was subsequently collected and analyzed.'", "'The experiment, which was conducted by us, had data collected.'"], ans: 2 },
+                    { q: "The lesson describes the passive voice not as a 'stylistic flaw' but as a:", opts: ["Necessary evil in academic writing.", "Powerful syntactic engine.", "Tool only for beginners.", "Method to avoid active verbs."], ans: 1 },
+                    { q: "If a sentence feels 'top-heavy,' which principle has likely been violated?", opts: ["End-Focus.", "End-Weight.", "Impersonal Reporting.", "Causative usage."], ans: 1 }
+                ]
+            },
+            {
+                title: "Part 2: Structural Mechanics (Syntax & Form)",
+                focus: "Correct formation of Impersonal Passives, Causatives, Modals, and Participle Clauses.",
+                questions: [
+                    { q: "Select the correct impersonal reporting structure for: 'People believe that the economy is recovering.'", opts: ["It is believed that the economy is recovering.", "The economy is believed that it is recovering.", "It believes the economy is recovering.", "The economy believes to be recovering."], ans: 0 },
+                    { q: "Transform 'People think he is living in Paris' into a Subject-to-Infinitive structure.", opts: ["It is thought he lives in Paris.", "He is thought to be living in Paris.", "He is thought that he is living in Paris.", "Living in Paris is thought by him."], ans: 1 },
+                    { q: "Which sentence correctly uses the Causative structure to mean 'I arranged for someone to repair my car'?", opts: ["I repaired my car.", "I had my car repaired.", "I was had my car repaired.", "My car was had repaired."], ans: 1 },
+                    { q: "'The project ________ by next Friday.' (Modal Passive)", opts: ["must complete.", "must be completed.", "must have completed.", "must being completed."], ans: 1 },
+                    { q: "Which structure is used for past speculation in the passive? 'They might have invited him.'", opts: ["He might be invited.", "He might have been invited.", "He might have being invited.", "It might have invited him."], ans: 1 },
+                    { q: "Identify the Non-finite Participle Clause in this sentence: 'Filled with pride, she accepted the award.'", opts: ["'she accepted the award'", "'Filled with pride'", "'the award'", "There is no participle clause."], ans: 1 },
+                    { q: "'The report, ________ last week, contains vital data.' (Reduced Relative Clause)", opts: ["which published.", "publishing.", "published.", "was published."], ans: 2 },
+                    { q: "Choose the correct form: 'I need to get my hair ________.'", opts: ["cut.", "cutting.", "to cut.", "cuts."], ans: 0 },
+                    { q: "'It is estimated ________ millions of people visit the site.'", opts: ["for.", "to.", "that.", "of."], ans: 2 },
+                    { q: "Which sentence is grammatically incorrect?", opts: ["The bridge is believed to have collapsed.", "It is believed that the bridge collapsed.", "The bridge is believed that it collapsed.", "People believe the bridge collapsed."], ans: 2 },
+                    { q: "'He had his wallet ________ while on the bus.' (Causative/Passive experience)", opts: ["stealing.", "stole.", "stolen.", "to steal."], ans: 2 },
+                    { q: "'The new software ________ installed by the IT department.' (Passive with Modal)", opts: ["can be.", "can.", "be can.", "is can."], ans: 0 },
+                    { q: "Transform: 'They say she is a brilliant scientist.' -> 'She ________ a brilliant scientist.'", opts: ["is said be.", "is said to be.", "says to be.", "is saying to be."], ans: 1 },
+                    { q: "'________ by the noise, the baby woke up.'", opts: ["Disturbing.", "Disturbed.", "To disturb.", "Disturb."], ans: 1 },
+                    { q: "Which sentence uses the 'It-Structure' correctly?", opts: ["It suggested that he leave early.", "It is suggested that he leave early.", "It suggests him to leave early.", "He is suggested that he leave early."], ans: 1 }
+                ]
+            },
+            {
+                title: "Part 3: Context & Register (Application)",
+                focus: "Choosing the appropriate passive type for Scientific, Journalistic, and Business contexts.",
+                questions: [
+                    { q: "In a Scientific Paper, which passive type is preferred to establish objective distance?", opts: ["Causative (Have/Get).", "Be-Passive (e.g., 'The solution was heated').", "Participle Clauses only.", "Active voice exclusively."], ans: 1 },
+                    { q: "Why is Impersonal Reporting ('It is alleged that...') common in Journalism?", opts: ["To report verified facts only.", "To report unverified claims safely without libel.", "To make the news sound more exciting.", "To shorten the article."], ans: 1 },
+                    { q: "In a Business Letter, if you want to discuss a service you arranged, which structure is best?", opts: ["'I painted the office.'", "'The office was painted by me.'", "'I had the office painted.'", "'It is painted the office.'"], ans: 2 },
+                    { q: "'The suspect is believed to have fled the country.' This sentence is most likely found in:", opts: ["A scientific journal.", "A business contract.", "A newspaper report.", "A personal diary."], ans: 2 },
+                    { q: "'The data was analyzed using SPSS software.' This sentence is typical of:", opts: ["Literary Fiction.", "Academic/Scientific writing.", "Casual conversation.", "Advertising."], ans: 1 },
+                    { q: "Which context favors 'Participle Clauses' to condense descriptive detail?", opts: ["Scientific Papers.", "Legal Contracts.", "Literary Fiction.", "Instruction Manuals."], ans: 2 },
+                    { q: "'An electrical fault is believed to have caused the power cut.' Why use 'is believed to have caused' instead of 'caused'?", opts: ["The writer knows for sure it was an electrical fault.", "The writer wants to sound poetic.", "The cause is not 100% confirmed; it maintains distance.", "It is a causative structure."], ans: 2 },
+                    { q: "In a formal email, 'The meeting was called off' is better than 'We cancelled the meeting' if:", opts: ["You want to blame a specific person.", "You want to emphasize the event (the meeting) rather than who cancelled it.", "You want to sound informal.", "You want to use fewer words."], ans: 1 },
+                    { q: "'Cleaner sources of energy must be developed.' This sentence uses a modal passive to express:", opts: ["A past possibility.", "A necessity or obligation.", "A completed action.", "A causative arrangement."], ans: 1 },
+                    { q: "Which sentence is appropriate for a formal business arrangement?", opts: ["'I got my teeth fixed.'", "'I had my teeth fixed.'", "'My teeth were fixed by me.'", "'It is fixed my teeth.'"], ans: 1 }
+                ]
+            },
+            {
+                title: "Part 4: Advanced Transformations & Nuance",
+                focus: "Key Word Transformation style (MCQ format) and subtle meaning shifts.",
+                questions: [
+                    { q: "Original: 'People expect the CEO to resign.'<br>Transformation: 'The CEO ________ resign.'", opts: ["is expected to.", "expects to.", "is expecting to.", "expected to."], ans: 0 },
+                    { q: "Original: 'Someone stole my bike.'<br>Transformation (Causative/Passive nuance): 'I ________ my bike stolen.'", opts: ["had.", "got.", "was.", "did."], ans: 0 },
+                    { q: "Original: 'They reported that the virus had mutated.'<br>Transformation: 'The virus ________ to have mutated.'", opts: ["is reported.", "reported.", "is reporting.", "reports."], ans: 0 },
+                    { q: "Original: 'Because she was shocked by the news, she couldn't speak.'<br>Transformation (Participle Clause): '________ by the news, she couldn't speak.'", opts: ["Shocking.", "Shocked.", "To shock.", "Being shocking."], ans: 1 },
+                    { q: "Original: 'We arranged for a professional to clean the carpets.'<br>Transformation: 'We ________ the carpets cleaned.'", opts: ["had.", "made.", "did.", "let."], ans: 0 },
+                    { q: "Original: 'It is possible that the package was lost.'<br>Transformation: 'The package ________ lost.'", opts: ["might have been.", "might be.", "must have been.", "should be."], ans: 0 },
+                    { q: "Original: 'They consider him to be an expert.'<br>Transformation: 'He ________ to be an expert.'", opts: ["is considered.", "considers.", "is considering.", "considered."], ans: 0 },
+                    { q: "Original: 'The storm damaged the roof.'<br>Transformation (Focus on Roof): 'The roof ________ by the storm.'", opts: ["was damaged.", "damaged.", "was damaging.", "is damaged."], ans: 0 },
+                    { q: "Original: 'I don't like people telling me what to do.'<br>Transformation: 'I don't like ________ what to do.'", opts: ["being told.", "telling.", "to tell.", "told."], ans: 0 },
+                    { q: "Original: 'It is essential that you finish the work.'<br>Transformation: 'The work ________ finished.'", opts: ["must be.", "must.", "is must.", "has must."], ans: 0 }
+                ]
+            }
+        ];
+
+        let totalQuestionsCount = 0;
+
+        // Render the exam content dynamically
+        function renderExam() {
+            const container = document.getElementById('sections-container');
+            let qIndex = 1;
+
+            examData.forEach((section, secIdx) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'glass-panel rounded-2xl p-6 md:p-10 shadow-lg';
+                
+                // Section Header
+                sectionDiv.innerHTML = `
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2 border-l-4 border-cyan-400 pl-4 py-1">${section.title}</h2>
+                    <p class="text-lg text-slate-600 italic mb-8 pl-5"><strong>Focus:</strong> ${section.focus}</p>
+                    <div class="space-y-10" id="section-${secIdx}-qs"></div>
+                `;
+                container.appendChild(sectionDiv);
+
+                const qContainer = sectionDiv.querySelector(`#section-${secIdx}-qs`);
+                const labels = ['A', 'B', 'C', 'D'];
+
+                section.questions.forEach((qObj) => {
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'question-block bg-white/50 rounded-xl p-6 border border-slate-200 hover:border-cyan-200 transition-colors duration-300';
+                    qDiv.dataset.correct = qObj.ans;
+                    qDiv.id = `question-${qIndex}`;
+
+                    let optionsHtml = '';
+                    qObj.opts.forEach((optText, optIdx) => {
+                        optionsHtml += `
+                            <label class="block relative cursor-pointer group">
+                                <input type="radio" name="q${qIndex}" value="${optIdx}" class="peer sr-only radio-custom" />
+                                <div class="option-hover border border-slate-300 rounded-lg p-4 pl-12 text-lg text-slate-700 transition-all duration-200 group-hover:shadow-md">
+                                    <div class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-slate-400 peer-checked:border-cyan-500 peer-checked:bg-cyan-500 flex items-center justify-center transition-colors">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                    </div>
+                                    <span class="font-bold mr-2 text-slate-900">${labels[optIdx]}.</span> ${optText}
+                                </div>
+                            </label>
+                        `;
+                    });
+
+                    qDiv.innerHTML = `
+                        <h3 class="text-xl font-bold text-slate-800 mb-4"><span class="text-cyan-600 mr-1">${qIndex}.</span> ${qObj.q}</h3>
+                        <div class="space-y-3">
+                            ${optionsHtml}
+                        </div>
+                    `;
+                    qContainer.appendChild(qDiv);
+                    qIndex++;
+                });
+            });
+            totalQuestionsCount = qIndex - 1;
+        }
+
+        // Timer Logic
+        const TIME_LIMIT = 45 * 60; // 45 minutes in seconds
+        let timeRemaining = TIME_LIMIT;
+        let timerInterval;
+        let examSubmitted = false;
+
+        function startTimer() {
+            const display = document.getElementById('time-display');
+            const timerContainer = document.getElementById('timer-container');
+
+            timerInterval = setInterval(() => {
+                if(examSubmitted) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+
+                timeRemaining--;
+                
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                display.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 300) { // Under 5 minutes
+                    timerContainer.classList.add('timer-warning');
+                }
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit();
+                }
+            }, 1000);
+        }
+
+        function confirmSubmission() {
+            if(confirm("Are you sure you want to submit your exam? You cannot change your answers after submission.")) {
+                submitExam();
+            }
+        }
+
+        function autoSubmit() {
+            alert("Time is up! Your exam is being automatically submitted.");
+            submitExam();
+        }
+
+        function submitExam() {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            clearInterval(timerInterval);
+            
+            // Disable all inputs
+            document.querySelectorAll('input[type="radio"]').forEach(input => input.disabled = true);
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('submit-btn').innerText = 'Exam Submitted';
+
+            gradeExam();
+        }
+
+        function gradeExam() {
+            let score = 0;
+            
+            for (let i = 1; i <= totalQuestionsCount; i++) {
+                const qBlock = document.getElementById(`question-${i}`);
+                const correctAns = parseInt(qBlock.dataset.correct);
+                const selectedInput = document.querySelector(`input[name="q${i}"]:checked`);
+                
+                const allLabels = qBlock.querySelectorAll('label > div');
+                
+                if (selectedInput) {
+                    const selectedVal = parseInt(selectedInput.value);
+                    if (selectedVal === correctAns) {
+                        score++;
+                        // Highlight correct
+                        selectedInput.nextElementSibling.classList.add('correct-answer');
+                    } else {
+                        // Highlight wrong
+                        selectedInput.nextElementSibling.classList.add('wrong-answer');
+                        // Indicate missed correct answer
+                        allLabels[correctAns].classList.add('missed-correct');
+                    }
+                } else {
+                    // Unanswered: highlight correct answer
+                    allLabels[correctAns].classList.add('missed-correct');
+                }
+            }
+
+            showResults(score);
+        }
+
+        function showResults(score) {
+            const modal = document.getElementById('result-modal');
+            const scoreDisplay = document.getElementById('score-display');
+            const percentageDisplay = document.getElementById('percentage-display');
+            const feedbackMsg = document.getElementById('feedback-message');
+            
+            const percentage = Math.round((score / totalQuestionsCount) * 100);
+            
+            scoreDisplay.textContent = `${score}/${totalQuestionsCount}`;
+            percentageDisplay.textContent = `Score: ${percentage}%`;
+
+            let feedbackText = "";
+            if (percentage >= 90) {
+                feedbackText = "Exceptional! You have achieved a profound mastery of advanced passive structures.";
+            } else if (percentage >= 75) {
+                feedbackText = "Excellent work. You have a very strong grasp of C1-level syntax and pragmatics.";
+            } else if (percentage >= 60) {
+                feedbackText = "Good effort. Review the structural mechanics and nuances to perfect your understanding.";
+            } else {
+                feedbackText = "Keep practicing! Re-read the principles of the Pragmatic Engine and try again to improve your score.";
+            }
+            feedbackMsg.innerHTML = `<strong>Feedback:</strong> ${feedbackText}`;
+
+            modal.classList.add('active');
+            setTimeout(() => {
+                document.getElementById('modal-content').classList.remove('scale-95');
+                document.getElementById('modal-content').classList.add('scale-100');
+            }, 10);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeModalAndReview() {
+            const modal = document.getElementById('result-modal');
+            modal.classList.remove('active');
+        }
+
+        // Initialize Exam
+        window.onload = () => {
+            renderExam();
+            startTimer();
+        };
+    </script>
+</body>
+</html>
